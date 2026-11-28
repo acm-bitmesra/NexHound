@@ -6,6 +6,8 @@ import (
 	"io"
 	"os"
 	"runtime"
+
+	"github.com/acm-bitmesra/NexHound/internal/network"
 )
 
 var version = "dev"
@@ -47,6 +49,11 @@ func runWithOutput(args []string, out io.Writer) error {
 		}
 		printSystemInfo(out, collectSystemInfo())
 		return nil
+	case "network":
+		if len(args) != 2 || args[1] != "interfaces" {
+			return fmt.Errorf("unknown network command; run 'nexhound help'")
+		}
+		return runNetworkInterfaces(out, network.SystemInterfaceSource{})
 	default:
 		return fmt.Errorf("unknown command %q; run 'nexhound help'", args[0])
 	}
@@ -80,6 +87,15 @@ func unknownIfEmpty(value string) string {
 	return value
 }
 
+func runNetworkInterfaces(out io.Writer, source network.InterfaceSource) error {
+	ifaces, err := network.InspectInterfacesWithSource(source)
+	if err != nil {
+		return err
+	}
+	network.PrintInterfaces(out, ifaces)
+	return nil
+}
+
 func printUsage(w io.Writer) {
-	fmt.Fprintln(w, "NexHound — lightweight Linux diagnostics toolkit\n\nUsage:\n  nexhound <command>\n\nCommands:\n  help         Show this help\n  version      Show version and build platform\n  system info  Show basic local OS/runtime information\n\nMore diagnostics will be added through reviewed, tested contributions.")
+	fmt.Fprintln(w, "NexHound — lightweight Linux diagnostics toolkit\n\nUsage:\n  nexhound <command>\n\nCommands:\n  help                Show this help\n  version             Show version and build platform\n  system info         Show basic local OS/runtime information\n  network interfaces  Show local network interfaces and addresses (does not prove Internet reachability)\n\nMore diagnostics will be added through reviewed, tested contributions.")
 }

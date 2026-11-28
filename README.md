@@ -6,7 +6,7 @@ NexHound brings practical system diagnostics, network troubleshooting, privacy c
 
 Built for students, developers, system administrators, and security learners, NexHound prioritizes simplicity, portability, transparent behavior, and a contributor-friendly codebase.
 
-> **Status: early development.** The Go CLI supports `help`, `version`, and local `system info`. Other diagnostic commands and background service support remain planned.
+> **Status: early development.** The Go CLI supports `help`, `version`, local `system info`, and local `network interfaces`. Other diagnostic commands and background service support remain planned.
 
 ## Principles
 
@@ -25,12 +25,13 @@ Built for students, developers, system administrators, and security learners, Ne
 | `nexhound help` | Available | Show usage |
 | `nexhound version` | Available | Show version and runtime platform |
 | `nexhound system info` | Available | Show OS, architecture, Go runtime, and logical CPU count from local runtime sources |
+| `nexhound network interfaces` | Available | List local network interfaces, operational state/flags, and IPv4/IPv6 addresses without elevated privileges |
 
-System information is read-only and does not include usernames, hostnames, serial numbers, home-directory paths, network requests, or telemetry. See [command design](docs/COMMANDS.md) for status and safety notes.
+System information is read-only and does not include usernames, hostnames, serial numbers, home-directory paths, network requests, or telemetry. Interface inspection is also local and read-only; assigned interface addresses do **not** prove Internet reachability (for example, loopback, link-local, private, or unrouted interfaces can still hold addresses). See [command design](docs/COMMANDS.md) for status and safety notes.
 
 ## Planned capabilities
 
-- Network interface and connectivity checks
+- Network connectivity checks
 - DNS, HTTP, TLS, and certificate diagnostics
 - Public-IP lookup and optional approximate IP geolocation
 - Local service and port inventory on the current machine or explicitly authorized systems
@@ -75,6 +76,7 @@ go vet ./...
 go build -o nexhound ./cmd/nexhound
 ./nexhound help
 ./nexhound system info
+./nexhound network interfaces
 ```
 
 Available commands are listed above; planned features are tracked in [ROADMAP.md](ROADMAP.md).
