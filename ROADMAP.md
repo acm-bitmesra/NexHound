@@ -15,7 +15,7 @@ This roadmap describes intended milestones, not completed features. Milestones m
 
 - [x] `nexhound version` and `nexhound help`
 - [x] `nexhound system info` using portable, documented sources
-- [ ] `nexhound network interfaces`
+- [x] `nexhound network interfaces`
 - [ ] `nexhound network check` for configured endpoints
 - [ ] `nexhound dns lookup <hostname>`
 - [ ] Human-readable and JSON output
